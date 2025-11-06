@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Liberado! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .nome {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .produto {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 20px;
+            margin: 20px 0;
+        }
+        
+        .mensagem {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        
+        .btn-acesso {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-acesso:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .loading {
+            display: none;
+            margin: 20px 0;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .erro {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .icon {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🎉</div>
+        <h1>Olá, <span class="nome" id="nome">Cliente</span>!</h1>
+        <h2>Seja muito bem-vindo(a)!</h2>
+        
+        <div class="produto" id="produto">Carregando...</div>
+        
+        <div class="mensagem">
+            Sua compra foi confirmada com sucesso! ✅<br>
+            Clique no botão abaixo para acessar sua área de membros e começar agora mesmo.
+        </div>
+        
+        <a href="#" class="btn-acesso" id="btn-acesso">
+            🚀 Acessar Agora
+        </a>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Preparando seu acesso...</p>
+        </div>
+        
+        <div class="erro" id="erro"></div>
+        
+        <div class="footer">
+            📧 Dúvidas? Responda o email de confirmação ou WhatsApp que enviamos.
+        </div>
+    </div>
+
+    <script>
+        // Função para pegar parâmetros da URL
+        function getURLParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name) || null;
+        }
+        
+        // Função para decodificar URL
+        function decodeParam(param) {
+            if (!param) return null;
+            return decodeURIComponent(param);
+        }
+        
+        // Pega os parâmetros
+        const nome = decodeParam(getURLParameter('nome'));
+        const produto = decodeParam(getURLParameter('produto'));
+        const link = decodeParam(getURLParameter('link'));
+        const transacao = getURLParameter('transacao');
+        
+        // Atualiza a página com os dados
+        if (nome) {
+            document.getElementById('nome').textContent = nome;
+        }
+        
+        if (produto) {
+            document.getElementById('produto').textContent = produto;
+        } else {
+            document.getElementById('produto').textContent = 'Seu Produto';
+        }
+        
+        if (link) {
+            const btnAcesso = document.getElementById('btn-acesso');
+            btnAcesso.href = link;
+            
+            // Opcional: Redirecionar automaticamente após 3 segundos
+            // setTimeout(() => {
+            //     window.location.href = link;
+            // }, 3000);
+        } else {
+            // Se não tiver link, mostra erro
+            document.getElementById('erro').textContent = 
+                '⚠️ Link de acesso não encontrado. Entre em contato com o suporte.';
+            document.getElementById('btn-acesso').style.display = 'none';
+        }
+        
+        // Log para debug (opcional - remova em produção)
+        console.log('Parâmetros recebidos:', {
+            nome: nome,
+            produto: produto,
+            link: link,
+            transacao: transacao
+        });
+        
+        // Opcional: Enviar evento para Google Analytics
+        // gtag('event', 'page_view', {
+        //     'page_title': 'Acesso Liberado',
+        //     'produto': produto,
+        //     'transacao': transacao
+        // });
+    </script>
+</body>
+</html>
